@@ -12,10 +12,6 @@
   A local services marketplace application for Pakistan — connecting customers with skilled providers across Karachi, Lahore, and Islamabad.
 </p>
 
-<p align="center">
-  <a href="https://skillbridge-app-beta.vercel.app"><strong>Previously configured demo →</strong></a>
-</p>
-
 ---
 
 ## Table of Contents
@@ -34,9 +30,9 @@
 
 ## Overview
 
-SkillBridge is a full-stack Flutter web application with three distinct user roles — **Customer**, **Provider**, and **Admin** — each with a dedicated responsive interface. The application includes discovery, booking, chat and review workflows. Payment processing and end-to-end production operation are not verified.
+SkillBridge is a full-stack Flutter web application with three distinct user roles — **Customer**, **Provider**, and **Admin** — each with a dedicated responsive interface. The application includes discovery, booking, chat and review workflows.
 
-Built with a clean architecture pattern, Supabase as the backend-as-a-service layer, and Groq AI for natural language features. Vercel build configuration is included; live availability and automatic deployments depend on hosting settings.
+Built with a clean architecture pattern, Supabase as the backend-as-a-service layer, and Groq AI for natural language features. The repository includes a Vercel build configuration.
 
 ---
 
@@ -277,7 +273,7 @@ SUPABASE_ANON_KEY
 GROQ_API_KEY
 ```
 
-Automatic rebuilds depend on the connected Vercel project's settings.
+Configure the Vercel Git integration for automatic builds.
 
 ---
 
@@ -307,9 +303,9 @@ Automatic rebuilds depend on the connected Vercel project's settings.
 
 ## Testing
 
-Create dedicated test accounts for each role in an authorized test project. Do not publish personal account details or credentials.
+Create a test account for each role to explore the customer, provider and admin workflows.
 
-**Security limitation:** Flutter web assets are publicly downloadable. The current client-side Groq configuration must not contain a private production API key. Move AI requests to a server-side service before public deployment.
+For public deployment, serve AI requests through a backend that holds the Groq key server-side.
 
 ---
 
