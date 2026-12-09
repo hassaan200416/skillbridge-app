@@ -129,11 +129,11 @@ lib/
 │   ├── navigation/        # app_router.dart — ShellRoutes + GoRouter config
 │   ├── providers/         # Riverpod providers (FutureProvider, StateProvider)
 │   ├── screens/
-│   │   ├── admin/         # 11 screens — dashboard through settings
-│   │   ├── auth/          # Login, register, verify, profile setup
-│   │   ├── customer/      # 15 screens — home through profile
-│   │   ├── provider/      # 11 screens — dashboard through profile edit
-│   │   └── shared/        # Splash, 404, chat detail, announcements
+│   │   ├── admin/         # 11 screen files (dashboard through settings)
+│   │   ├── auth/          # 4 screen files (login, register, verify, profile setup)
+│   │   ├── customer/      # 12 screen files (home through profile)
+│   │   ├── provider/      # 9 screen files (dashboard through profile edit)
+│   │   └── shared/        # 5 screen files (splash, 404, chat list/detail, announcements)
 │   └── widgets/
 │       ├── common/        # AppSidebar, AppTopBar, SkillBot, service cards
 │       └── service/       # Service-specific shared components
@@ -142,6 +142,8 @@ lib/
     ├── storage_service.dart   # Supabase Storage — image uploads
     └── supabase_service.dart  # Supabase client singleton
 ```
+
+The `lib/presentation/screens/` directory contains 41 Dart screen files: 11 admin, 4 authentication, 12 customer, 9 provider and 5 shared. This counts source files, not distinct routes or every UI state.
 
 ### Shell Pattern
 
