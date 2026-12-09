@@ -2,18 +2,18 @@
   <img src="https://img.shields.io/badge/Flutter-3.27+-02569B?style=for-the-badge&logo=flutter&logoColor=white" />
   <img src="https://img.shields.io/badge/Dart-3.0+-0175C2?style=for-the-badge&logo=dart&logoColor=white" />
   <img src="https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" />
-  <img src="https://img.shields.io/badge/Deployed-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
+  <img src="https://img.shields.io/badge/Deployment-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
   <img src="https://img.shields.io/badge/AI-Groq_LPU-F55036?style=for-the-badge" />
 </p>
 
 <h1 align="center">SkillBridge</h1>
 
 <p align="center">
-  A production-deployed local services marketplace for Pakistan — connecting customers with skilled providers across Karachi, Lahore, and Islamabad.
+  A local services marketplace application for Pakistan — connecting customers with skilled providers across Karachi, Lahore, and Islamabad.
 </p>
 
 <p align="center">
-  <a href="https://skillbridge-app-beta.vercel.app"><strong>View Live Demo →</strong></a>
+  <a href="https://skillbridge-app-beta.vercel.app"><strong>Previously configured demo →</strong></a>
 </p>
 
 ---
@@ -28,15 +28,15 @@
 - [Getting Started](#getting-started)
 - [Deployment](#deployment)
 - [Design System](#design-system)
-- [Test Accounts](#test-accounts)
+- [Testing](#testing)
 
 ---
 
 ## Overview
 
-SkillBridge is a full-stack Flutter web application with three distinct user roles — **Customer**, **Provider**, and **Admin** — each with a dedicated responsive interface. The platform handles the complete service lifecycle: discovery, booking, payment tracking, real-time communication, and post-service reviews.
+SkillBridge is a full-stack Flutter web application with three distinct user roles — **Customer**, **Provider**, and **Admin** — each with a dedicated responsive interface. The application includes discovery, booking, chat and review workflows. Payment processing and end-to-end production operation are not verified.
 
-Built with a clean architecture pattern, Supabase as the backend-as-a-service layer, and Groq AI for natural language features. Deployed on Vercel with automatic CI/CD on every push.
+Built with a clean architecture pattern, Supabase as the backend-as-a-service layer, and Groq AI for natural language features. Vercel build configuration is included; live availability and automatic deployments depend on hosting settings.
 
 ---
 
@@ -54,7 +54,7 @@ Built with a clean architecture pattern, Supabase as the backend-as-a-service la
 - Flag inappropriate reviews for moderation
 - View full provider profiles with ratings and service history
 - SkillBot — AI assistant for platform guidance
-- Real-time in-app notifications for all booking events
+- In-app booking notifications
 - Platform announcements with per-user dismiss
 
 </details>
@@ -231,20 +231,20 @@ CREATE POLICY "User reads own notifications" ON notifications
 
 - [Flutter SDK 3.27+](https://flutter.dev/docs/get-started/install)
 - [Supabase project](https://supabase.com)
-- [Groq API key](https://console.groq.com) — free, no geo-restrictions
+- [Groq API key](https://console.groq.com)
 
 ### Installation
 
 ```bash
 # 1. Clone
-git clone https://github.com/your-username/skillbridge.git
-cd skillbridge
+git clone https://github.com/hassaan200416/skillbridge-app.git
+cd skillbridge-app
 
 # 2. Environment — Flutter web reads from assets/app.env
 cat > assets/app.env << EOF
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_ANON_KEY=your-anon-key
-GROQ_API_KEY=your-groq-api-key
+GROQ_API_KEY= # Do not embed a private key in a public web build
 EOF
 
 # 3. Install dependencies
@@ -260,7 +260,7 @@ flutter run -d chrome
 
 ## Deployment
 
-The project is configured for zero-config Vercel deployment.
+The repository includes Vercel deployment configuration.
 
 ```
 build.sh        Injects env vars → installs Flutter → flutter build web --release
@@ -275,7 +275,7 @@ SUPABASE_ANON_KEY
 GROQ_API_KEY
 ```
 
-Every push to `main` triggers an automatic rebuild. No manual steps required.
+Automatic rebuilds depend on the connected Vercel project's settings.
 
 ---
 
@@ -303,13 +303,11 @@ Every push to `main` triggers an automatic rebuild. No manual steps required.
 
 ---
 
-## Test Accounts
+## Testing
 
-| Role     | Email                      |
-| -------- | -------------------------- |
-| Admin    | hassaanraheel221@gmail.com |
-| Provider | airbone221@gmail.com       |
-| Customer | ali@gmail.com              |
+Create dedicated test accounts for each role in an authorized test project. Do not publish personal account details or credentials.
+
+**Security limitation:** Flutter web assets are publicly downloadable. The current client-side Groq configuration must not contain a private production API key. Move AI requests to a server-side service before public deployment.
 
 ---
 
